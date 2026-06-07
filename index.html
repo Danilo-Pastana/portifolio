@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danilo Pastana</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="particulas"></div>
+
+    <nav class="navegacao">
+        <ul class="menu">
+            <li><a href="#inicio" class="menu-link">inicio</a></li>
+            <li><a href="#sobre" class="menu-link">sobre</a></li>
+            <li><a href="#projetos" class="menu-link">projetos</a></li>
+            <li><a href="#contatos" class="menu-link">contatos</a></li>
+        </ul>
+    </nav>
+
+    <main id="inicio" class="introducao">
+        <img src="img/WhatsApp Image 2026-04-20 at 5.06.07 PM.jpeg" alt="foto de perfil" class="foto-perfil">
+        <h1>Danilo Pastana</h1>
+        <p class="introducao-sub-titulo">programming student | web developer fullstack </p>
+    </main>
+
+    <section id="sobre" class="informacao">
+        <h2 class="sobre-titulo">sobre mim</h2>
+        <div class="sobre-caixa">
+            <p class="sobre-paragrafo">
+                Estudante do 3º período de ADS e programador full-stack, desenvolvo aplicações completas e estou sempre aprimorando minhas habilidades para entregar soluções eficientes.
+            </p>
+        </div>
+    </section>
+
+    <section id="projetos" class="projetos">
+
+        <h2 class="projetos-titulo">meus projetos</h2>
+        <div class="projetos-caixa">
+
+            <div class="projetos-card">
+                <img src="#" alt="projetos imagem" class="img-projetos">
+                <div class="caixa-texto-projetos">
+                    <h3 class="info-projetos">titulo projeto 1</h3>
+                    <p class="paragrafo-projetos">introdução projeto</p>
+                </div>
+
+            </div>
+
+            <div class="projetos-card">
+                <img src="#" alt="projetos imagem" class="img-projetos">
+                <div class="caixa-texto-projetos">
+                    <h3 class="info-projetos">titulo projeto 2</h3>
+                    <p class="paragrafo-projetos">introdução projeto</p>
+                </div>
+            </div>
+
+            <div class="projetos-card">
+                <img src="#" alt="projetos imagem" class="img-projetos">
+                <div class="caixa-texto-projetos">
+                    <h3 class="info-projetos">titulo projeto 3</h3>
+                    <p class="paragrafo-projetos">introdução projeto</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contatos" class="contatos">
+        <h2 class="contatos-titulo">Entre em Contato</h2>
+        <form class="form-contatos" id="formulario" onsubmit="enviarWhats(event)">
+            <div class="grupo-form">
+                <input placeholder="digite seu nome" class="campo-form" id="nome">
+            </div>
+            <div class="grupo-form">
+                <textarea class="campo-form" placeholder="digite o assunto desejado" rows="5" id="mensagem"></textarea>
+            </div>
+
+            <button type="submit" class="botao-form">Enviar no Whatsapp</button>
+        </form>
+    </section>
+
+    <script>
+        function enviarWhats(event) {
+            event.preventDefault()
+
+            const nome = document.getElementById('nome').value;
+            const mensagem = document.getElementById('mensagem').value;
+            const telefone = '5591984596392'
+
+            const texto = `Olá me chamo ${nome}, ${mensagem}`
+            const msgFormatada = encodeURIComponent(texto)
+
+            const url = `https://wa.me/${telefone}?text=${msgFormatada}`
+
+            window.open(url, '_blank')
+        }
+
+    </script>
+</body>
+
+</html>
